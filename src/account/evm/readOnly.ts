@@ -1,8 +1,8 @@
 import { AccountId } from 'caip';
 import { type PublicClient } from 'viem';
-import { KernelAccountNotInitializedError } from '../../errors';
-import { type EvmPersistedAddress } from '../../state';
-import type { EvmAddress } from '../../types';
+import { KernelAccountNotInitializedError } from '../../errors.js';
+import { type EvmPersistedAddress } from '../../state.js';
+import type { EvmAddress } from '../../types.js';
 import {
   createSecp256k1StubSigner,
   DEFAULT_ENTRY_POINT,
@@ -10,9 +10,9 @@ import {
   generateReadOnlyKernelAccount,
   type KernelStubAuth,
   type ReadOnlyKernelAccount
-} from '../../zeroDev/accounts';
-import { ValidatorType, type ValidatorConfig } from './config';
-import type { ReadOnlyAccount } from './types';
+} from '../../zeroDev/accounts.js';
+import { ValidatorType, type ValidatorConfig } from './config.js';
+import type { ReadOnlyAccount } from './types.js';
 
 /**
  * Concrete implementation of ReadOnlyAccount for Secp256k1 validator

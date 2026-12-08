@@ -1,4 +1,4 @@
-import type { GasCostEstimate } from '../../types';
+import type { GasCostEstimate } from '../../types.js';
 
 /**
  * Calculates the amount of native gas to reserve for a sweep transfer.

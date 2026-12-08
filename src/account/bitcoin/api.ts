@@ -1,9 +1,9 @@
-import type { BitcoinTransactionActivity } from '../../activities';
+import type { BitcoinTransactionActivity } from '../../activities.js';
 import type {
   BitcoinAddress,
   BitcoinTransactionId,
   TransactionHex
-} from '../../types';
+} from '../../types.js';
 
 /**
  * Balance data returned from a Bitcoin chain API

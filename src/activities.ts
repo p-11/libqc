@@ -1,14 +1,17 @@
 import { AccountId } from 'caip';
 import { PublicClient } from 'viem';
-import { BundlerConfig, getBundlerClient } from './bundler';
+import { BundlerConfig, getBundlerClient } from './bundler.js';
 import {
   BitcoinAddress,
   BlockNumber,
   EvmAddress,
   GetActivityFilters,
   TransactionValue
-} from './types';
-import { getKernelActivities, getTokenActivities } from './zeroDev/activities';
+} from './types.js';
+import {
+  getKernelActivities,
+  getTokenActivities
+} from './zeroDev/activities.js';
 
 /** EVM-specific activities - use in all ZeroDev code */
 export type EvmActivity = NativeTransactionActivity | Erc20TransactionActivity;

@@ -1,8 +1,8 @@
 import { Chain } from 'viem';
 import { createBundlerClient } from 'viem/account-abstraction';
-import type { HttpSigningTransportRef } from './httpSigning/transportRef';
-import { makeTransport } from './transports';
-import { RpcUrl } from './types';
+import type { HttpSigningTransportRef } from './httpSigning/transportRef.js';
+import { makeTransport } from './transports.js';
+import { RpcUrl } from './types.js';
 
 // P11TODO: remove auth headers once we use a public bundler
 

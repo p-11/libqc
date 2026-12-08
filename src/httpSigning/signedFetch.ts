@@ -3,15 +3,15 @@ import {
   buildCanonicalSigningMessage,
   sha256Hex,
   type CanonicalSigningMessageParams
-} from './canonical';
+} from './canonical.js';
 import {
   HEADER_KEY_ID,
   HEADER_SIGNATURE,
   HEADER_SIGNED_EXPIRES,
   HEADER_SIGNED_NONCE
-} from './constants';
-import { encodeBase64Url } from './base64url';
-import type { HttpSigningTransportRef } from './transportRef';
+} from './constants.js';
+import { encodeBase64Url } from './base64url.js';
+import type { HttpSigningTransportRef } from './transportRef.js';
 
 async function bodyBytesFromInit(init?: RequestInit): Promise<Uint8Array> {
   const body = init?.body;

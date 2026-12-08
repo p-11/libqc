@@ -1,7 +1,7 @@
 import { fallback, http, Transport } from 'viem';
-import { createSignedHttpFetchFn } from './httpSigning/signedFetch';
-import type { HttpSigningTransportRef } from './httpSigning/transportRef';
-import { RpcUrl } from './types';
+import { createSignedHttpFetchFn } from './httpSigning/signedFetch.js';
+import type { HttpSigningTransportRef } from './httpSigning/transportRef.js';
+import { RpcUrl } from './types.js';
 
 export type MakeTransportOptions = {
   /**

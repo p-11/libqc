@@ -1,5 +1,5 @@
 import { ChainId } from 'caip';
-import { isEvmChain } from './chain';
+import { isEvmChain } from './chain.js';
 import {
   Chain,
   // P11TODO: add alias for PublicClient for better readability, e.g. ReadOnlyChainClient
@@ -7,8 +7,8 @@ import {
   createPublicClient,
   defineChain
 } from 'viem';
-import type { HttpSigningTransportRef } from './httpSigning/transportRef';
-import { makeTransport } from './transports';
+import type { HttpSigningTransportRef } from './httpSigning/transportRef.js';
+import { makeTransport } from './transports.js';
 import {
   AssetName,
   ChainName,
@@ -18,7 +18,7 @@ import {
   RpcUrl,
   Symbol,
   Testnet
-} from './types';
+} from './types.js';
 
 /**
  * Specification for configuring a blockchain chain

@@ -7,15 +7,19 @@ export {
   normaliseBalance,
   validateAssetDecimals,
   validateAssetMetadata
-} from './assets';
-export { isBitcoinAddressForChain, isBitcoinChain, isEvmChain } from './chain';
+} from './assets.js';
+export {
+  isBitcoinAddressForChain,
+  isBitcoinChain,
+  isEvmChain
+} from './chain.js';
 export {
   validateMnemonic,
   validatePassword,
   type PasswordRequirementId,
   type PasswordValidationResult
-} from './cryptography';
-export * from './errors';
+} from './cryptography.js';
+export * from './errors.js';
 export {
   type AccountClientInterface,
   EvmAccountClient,
@@ -26,13 +30,13 @@ export {
   getAccountConfig,
   getAuthorizedAccount,
   getReadOnlyAccount
-} from './account';
-export { default as LibQC } from './libqc';
-export { toChain } from './publicClients';
-export { WebStorage } from './storage/web';
+} from './account/index.js';
+export { default as LibQC } from './libqc.js';
+export { toChain } from './publicClients.js';
+export { WebStorage } from './storage/web.js';
 // Types
-export type { BundlerConfig } from './bundler';
-export type { BundlerConfigProvider, SignedHttpConfig } from './libqc';
-export type { ChainSpecification } from './publicClients';
-export type { LibQCStorage } from './storage';
-export * from './types';
+export type { BundlerConfig } from './bundler.js';
+export type { BundlerConfigProvider, SignedHttpConfig } from './libqc.js';
+export type { ChainSpecification } from './publicClients.js';
+export type { LibQCStorage } from './storage/index.js';
+export * from './types.js';

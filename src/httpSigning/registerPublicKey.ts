@@ -1,5 +1,5 @@
-import { SUPPORTED_SIGNING_ALGORITHM } from './constants';
-import { encodeBase64Url } from './base64url';
+import { SUPPORTED_SIGNING_ALGORITHM } from './constants.js';
+import { encodeBase64Url } from './base64url.js';
 
 /**
  * Registers an ML-DSA-65 public key with the registration worker.

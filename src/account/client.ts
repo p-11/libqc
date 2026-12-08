@@ -4,7 +4,7 @@ import type {
   Asset,
   BalanceResult,
   GetActivityFilters
-} from '../types';
+} from '../types.js';
 
 export type AccountStatus = 'safe' | 'vulnerable';
 

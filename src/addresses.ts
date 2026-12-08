@@ -1,15 +1,15 @@
 import * as secp from '@noble/secp256k1';
 import * as bitcoin from 'bitcoinjs-lib';
-import { AddressVersion, CURRENT_DEFAULT_ADDRESS_VERSION } from './config';
+import { AddressVersion, CURRENT_DEFAULT_ADDRESS_VERSION } from './config.js';
 import {
   deriveBitcoinPrivateKey,
   type Secp256k1PrivateKeyBytes
-} from './cryptography';
-import type { AddressIndex, BitcoinAddress, Seed } from './types';
+} from './cryptography.js';
+import type { AddressIndex, BitcoinAddress, Seed } from './types.js';
 import {
   generateAddressV1,
   type GeneratedAddressDataV1
-} from './zeroDev/accounts';
+} from './zeroDev/accounts.js';
 
 /**
  * Default number of cross-chain addresses to generate

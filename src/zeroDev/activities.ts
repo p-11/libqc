@@ -16,14 +16,14 @@ import {
   ActivityType,
   type Erc20TransactionActivity,
   NativeTransactionActivity
-} from '../activities';
+} from '../activities.js';
 import type {
   EvmAddress,
   BlockNumber,
   Brand,
   TransactionValue
-} from '../types';
-import { DEFAULT_ENTRY_POINT } from './accounts';
+} from '../types.js';
+import { DEFAULT_ENTRY_POINT } from './accounts.js';
 
 /**
  * ZeroDev Kernel.execute execution mode

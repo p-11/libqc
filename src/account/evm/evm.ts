@@ -1,24 +1,24 @@
 import { AccountId } from 'caip';
 import { isAddress, PublicClient } from 'viem';
-import type { AccountClientInterface, AccountStatus } from '../client';
-import { type AccountConfig, getAccountConfig } from './config';
-import { getAuthorizedAccount } from './authorized';
-import { getReadOnlyAccount } from './readOnly';
-import { calcNativeGasCost } from './emptyVault';
+import type { AccountClientInterface, AccountStatus } from '../client.js';
+import { type AccountConfig, getAccountConfig } from './config.js';
+import { getAuthorizedAccount } from './authorized.js';
+import { getReadOnlyAccount } from './readOnly.js';
+import { calcNativeGasCost } from './emptyVault.js';
 import type {
   EmptyVaultResult,
   EvmTxIdentifier,
   WithdrawalTxIdentifier
-} from '../../types';
-import { ActivityType, getActivities } from '../../activities';
+} from '../../types.js';
+import { ActivityType, getActivities } from '../../activities.js';
 import {
   getEntityByChainId,
   getNativeAsset,
   isErc20Token,
   isNativeAsset
-} from '../../assets';
-import { BundlerConfig } from '../../bundler';
-import type { VaultEncryptionKeyWithMetadata } from '../../cryptography';
+} from '../../assets.js';
+import { BundlerConfig } from '../../bundler.js';
+import type { VaultEncryptionKeyWithMetadata } from '../../cryptography.js';
 import {
   AssetEntityNotFoundError,
   InsufficientNativeBalanceForGasError,
@@ -28,23 +28,23 @@ import {
   NoWithdrawableAssetsError,
   OnChainDecimalsMismatchError,
   UnsupportedAssetTypeError
-} from '../../errors';
+} from '../../errors.js';
 import {
   getErc20TokenBalanceByChain,
   getNativeBalance
-} from '../../publicReads';
+} from '../../publicReads.js';
 import {
   getLibQCState,
   zeroLibQCState,
   isEvmPersistedAddress,
   type EvmPersistedAddress,
   PersistedAccount
-} from '../../state';
-import { LibQCStorage } from '../../storage';
+} from '../../state.js';
+import { LibQCStorage } from '../../storage/index.js';
 import {
   sendTransfer as performTransfer,
   getTransferGasCostEstimate
-} from '../../transfers';
+} from '../../transfers.js';
 import {
   Activity,
   EvmAddress,
@@ -54,12 +54,12 @@ import {
   GetActivityFilters,
   TransactionValue,
   type WithdrawalRecord
-} from '../../types';
+} from '../../types.js';
 import {
   applyReconciliation,
   recordWithdrawal,
   type WithdrawalReconciliation
-} from '../../withdrawals';
+} from '../../withdrawals.js';
 
 /**
  * EVM account client implementing AccountClientInterface

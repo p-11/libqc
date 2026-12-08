@@ -1,7 +1,7 @@
 import { AccountId, AssetType, ChainId } from 'caip';
 import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';
-import type { Address, BitcoinAddress, EvmAddress } from './types';
-import { AddressVersion, CURRENT_DEFAULT_ADDRESS_VERSION } from './config';
+import type { Address, BitcoinAddress, EvmAddress } from './types.js';
+import { AddressVersion, CURRENT_DEFAULT_ADDRESS_VERSION } from './config.js';
 import { decode, encode } from 'cbor-x';
 import {
   decryptData,
@@ -9,10 +9,10 @@ import {
   type EncryptedVault,
   type VaultEncryptionKeyWithMetadata,
   type Secp256k1PrivateKeyBytes
-} from './cryptography';
-import { VaultCorruptedError } from './errors';
-import { LibQCStorage } from './storage';
-import { isBitcoinChain } from './chain';
+} from './cryptography.js';
+import { VaultCorruptedError } from './errors.js';
+import { LibQCStorage } from './storage/index.js';
+import { isBitcoinChain } from './chain.js';
 import {
   AddressIndex,
   Asset,
@@ -20,7 +20,7 @@ import {
   Seed,
   type WithdrawalRecord,
   type WithdrawalTxIdentifier
-} from './types';
+} from './types.js';
 
 /**
  * Storage keys for each independently-encrypted state segment.
