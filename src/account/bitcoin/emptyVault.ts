@@ -5,10 +5,10 @@ import * as bitcoin from 'bitcoinjs-lib';
 import {
   InvalidDestinationAddressError,
   NoWithdrawableAssetsError
-} from '../../errors';
-import type { Secp256k1PrivateKeyBytes } from '../../cryptography';
-import type { BitcoinAddress, Brand, TransactionHex } from '../../types';
-import type { BitcoinUtxo } from './api';
+} from '../../errors.js';
+import type { Secp256k1PrivateKeyBytes } from '../../cryptography.js';
+import type { BitcoinAddress, Brand, TransactionHex } from '../../types.js';
+import type { BitcoinUtxo } from './api.js';
 
 // Configure @noble/secp256k1 hashing once at module load — required in
 // environments (e.g. browsers) that do not ship a built-in HMAC-SHA256.

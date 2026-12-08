@@ -9,7 +9,7 @@
 // The goal is to remove `viem` from client depdencies, as such we re-export the types needed here.
 import { AssetType } from 'caip';
 import { Address as ViemAddress, Hex } from 'viem';
-import { ActivityType } from './activities';
+import { ActivityType } from './activities.js';
 
 // Generic branding utility
 export type Brand<T, B> = T & { readonly __brand: B };
@@ -342,13 +342,13 @@ export type EmptyVaultResult = {
   txIdentifiers: WithdrawalTxIdentifier[];
 };
 
-export type { PersistedAccount } from './state';
+export type { PersistedAccount } from './state.js';
 
-export type { AccountConfig } from './account';
+export type { AccountConfig } from './account/index.js';
 
 export {
   ActivityType,
   type Activity,
   type BitcoinActivity,
   type EvmActivity
-} from './activities';
+} from './activities.js';

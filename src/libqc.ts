@@ -2,35 +2,35 @@ import { networks as bitcoinNetworks } from 'bitcoinjs-lib';
 import { mnemonicToSeedSync, entropyToMnemonic } from '@scure/bip39';
 import { wordlist } from '@scure/bip39/wordlists/english.js'; // P11TODO: Support more languages
 import { AccountId, ChainId } from 'caip';
-import type { AccountClientInterface } from './account/client';
-import { BitcoinAccountClient } from './account/bitcoin';
-import { EsploraBitcoinApi } from './account/bitcoin/esplora';
-import { EvmAccountClient } from './account/evm';
+import type { AccountClientInterface } from './account/client.js';
+import { BitcoinAccountClient } from './account/bitcoin/index.js';
+import { EsploraBitcoinApi } from './account/bitcoin/esplora.js';
+import { EvmAccountClient } from './account/evm/index.js';
 import {
   deriveBitcoinAddressFromSeed,
   generateAddressFromSeed
-} from './addresses';
+} from './addresses.js';
 import {
   BITCOIN_TESTNET_REF,
   isBitcoinAddressForChain,
   isBitcoinChain,
   isEvmChain
-} from './chain';
+} from './chain.js';
 import {
   getAssetBySymbol,
   getNativeAsset,
   getSupportedAssets,
   normaliseBalance,
   validateAssetMetadata
-} from './assets';
-import type { BundlerConfig } from './bundler';
+} from './assets.js';
+import type { BundlerConfig } from './bundler.js';
 import {
   AddressVersion,
   CURRENT_DEFAULT_ADDRESS_VERSION,
   MAX_ACCOUNT_ITERATION,
   MIN_MNEMONIC_GUESSES,
   MNEMONIC_STRENGTH
-} from './config';
+} from './config.js';
 import { base64 } from '@scure/base';
 import {
   validateMnemonic,
@@ -43,7 +43,7 @@ import {
   generateScryptSalt,
   mnemonicToEntropyBytes,
   getSecureRandomBytes
-} from './cryptography';
+} from './cryptography.js';
 import {
   AssetEntityNotFoundError,
   ExistingPasswordMismatchError,
@@ -53,16 +53,16 @@ import {
   NonErc20TokenBalanceError,
   NoPasswordSetError,
   VaultLockedError
-} from './errors';
-import { generateRegisterAndPersistHttpSigning } from './httpSigning/provision';
-import type { SignedHttpConfig } from './httpSigning/config';
-import type { HttpSigningTransportRef } from './httpSigning/transportRef';
+} from './errors.js';
+import { generateRegisterAndPersistHttpSigning } from './httpSigning/provision.js';
+import type { SignedHttpConfig } from './httpSigning/config.js';
+import type { HttpSigningTransportRef } from './httpSigning/transportRef.js';
 import {
   ChainSpecification,
   createEvmReadOnlyChainClients,
   EvmReadOnlyChainClients
-} from './publicClients';
-import { getErc20TokenDetails } from './publicReads';
+} from './publicClients.js';
+import { getErc20TokenDetails } from './publicReads.js';
 import {
   type BitcoinPersistedAddress,
   type EvmPersistedAddress,
@@ -78,8 +78,8 @@ import {
   setStateSegment,
   STATE_SEGMENT_KEYS,
   zeroLibQCState
-} from './state';
-import { AsyncMutex, LibQCStorage } from './storage';
+} from './state.js';
+import { AsyncMutex, LibQCStorage } from './storage/index.js';
 import {
   EvmAddress,
   AddressIndex,
@@ -99,12 +99,15 @@ import {
   type Symbol,
   type TokenDetails,
   type WithdrawalRecord
-} from './types';
-import { listWithdrawalRecords, replaceWithdrawalRecord } from './withdrawals';
+} from './types.js';
+import {
+  listWithdrawalRecords,
+  replaceWithdrawalRecord
+} from './withdrawals.js';
 
 export type BundlerConfigProvider = (chainId: ChainId) => BundlerConfig;
 
-export type { SignedHttpConfig } from './httpSigning/config';
+export type { SignedHttpConfig } from './httpSigning/config.js';
 type MnemonicScopeCallback<T> = (mnemonic: Mnemonic) => Promise<T> | T;
 type ReconcileableAccountClient = AccountClientInterface & {
   reconcileWithdrawalRecord(

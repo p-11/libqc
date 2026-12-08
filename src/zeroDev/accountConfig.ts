@@ -1,15 +1,15 @@
 import { KernelV3_3AccountAbi } from '@zerodev/sdk';
 import { getAddress, PublicClient } from 'viem';
-import type { EvmAddress } from '../types';
+import type { EvmAddress } from '../types.js';
 import {
   detectValidatorType,
   getDefaultValidatorConfigForVersion,
   ValidatorConfig
-} from '../account/evm/config';
-import type { AuthorizedAccount } from '../account/evm/types';
-import type { BundlerConfig } from '../bundler';
-import { AddressVersion } from '../config';
-import { ValidatorAddress } from '../types';
+} from '../account/evm/config.js';
+import type { AuthorizedAccount } from '../account/evm/types.js';
+import type { BundlerConfig } from '../bundler.js';
+import { AddressVersion } from '../config.js';
+import { ValidatorAddress } from '../types.js';
 
 /**
  * Get the current validator config for a account

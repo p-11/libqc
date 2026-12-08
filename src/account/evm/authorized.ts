@@ -1,19 +1,19 @@
 import { AccountId } from 'caip';
 import { type PublicClient } from 'viem';
-import { createPrivateKeyAccount } from './utils';
-import { KernelAccountNotInitializedError } from '../../errors';
-import { type EvmPersistedAddress } from '../../state';
-import type { LibQCStorage } from '../../storage';
-import type { EvmAddress } from '../../types';
+import { createPrivateKeyAccount } from './utils.js';
+import { KernelAccountNotInitializedError } from '../../errors.js';
+import { type EvmPersistedAddress } from '../../state.js';
+import type { LibQCStorage } from '../../storage/index.js';
+import type { EvmAddress } from '../../types.js';
 import {
   DEFAULT_ENTRY_POINT,
   DEFAULT_KERNEL_VERSION,
   generateAuthorizedKernelAccount,
   type AuthorizedKernelAccount,
   type KernelAuth
-} from '../../zeroDev/accounts';
-import { ValidatorType, type ValidatorConfig } from './config';
-import type { AuthorizedAccount } from './types';
+} from '../../zeroDev/accounts.js';
+import { ValidatorType, type ValidatorConfig } from './config.js';
+import type { AuthorizedAccount } from './types.js';
 
 /**
  * Concrete implementation of AuthorizedAccount for Secp256k1 validator

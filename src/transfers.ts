@@ -1,7 +1,7 @@
 import { encodeFunctionData, erc20Abi, PublicClient } from 'viem';
-import type { AuthorizedAccount, ReadOnlyAccount } from './account';
-import { Activity, ActivityType } from './activities';
-import { BundlerConfig } from './bundler';
+import type { AuthorizedAccount, ReadOnlyAccount } from './account/index.js';
+import { Activity, ActivityType } from './activities.js';
+import { BundlerConfig } from './bundler.js';
 import {
   EvmAddress,
   BlockNumber,
@@ -10,8 +10,11 @@ import {
   UserOperationCall,
   UserOperationData,
   UserOperationValue
-} from './types';
-import { getKernelGasCostEstimate, sendKernelUserOperation } from './zeroDev';
+} from './types.js';
+import {
+  getKernelGasCostEstimate,
+  sendKernelUserOperation
+} from './zeroDev/index.js';
 
 /**
  * Configuration for sending a transfer

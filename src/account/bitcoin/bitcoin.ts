@@ -1,11 +1,11 @@
 import { AccountId } from 'caip';
-import type { AccountClientInterface, AccountStatus } from '../client';
+import type { AccountClientInterface, AccountStatus } from '../client.js';
 import {
   networks as bitcoinNetworks,
   type Network as BitcoinNetwork
 } from 'bitcoinjs-lib';
-import { getEntityByChainId, getNativeAsset } from '../../assets';
-import { BITCOIN_TESTNET_REF } from '../../chain';
+import { getEntityByChainId, getNativeAsset } from '../../assets.js';
+import { BITCOIN_TESTNET_REF } from '../../chain.js';
 
 const MEMPOOL_SPACE_MAINNET_TX_URL = 'https://mempool.space/tx';
 const MEMPOOL_SPACE_TESTNET_TX_URL = 'https://mempool.space/testnet/tx';
@@ -14,16 +14,16 @@ import {
   InvalidAssetMetadataError,
   NoWithdrawableAssetsError,
   VaultCorruptedError
-} from '../../errors';
-import type { VaultEncryptionKeyWithMetadata } from '../../cryptography';
+} from '../../errors.js';
+import type { VaultEncryptionKeyWithMetadata } from '../../cryptography.js';
 import {
   type BitcoinPersistedAddress,
   getLibQCState,
   zeroLibQCState
-} from '../../state';
-import { LibQCStorage } from '../../storage';
-import type { BitcoinTransactionActivity } from '../../activities';
-import type { PersistedAccount } from '../../state';
+} from '../../state.js';
+import { LibQCStorage } from '../../storage/index.js';
+import type { BitcoinTransactionActivity } from '../../activities.js';
+import type { PersistedAccount } from '../../state.js';
 import {
   type Activity,
   ActivityType,
@@ -34,21 +34,21 @@ import {
   type BitcoinTransactionId,
   type GetActivityFilters,
   type WithdrawalRecord
-} from '../../types';
+} from '../../types.js';
 import {
   applyReconciliation,
   recordWithdrawal,
   type WithdrawalReconciliation
-} from '../../withdrawals';
+} from '../../withdrawals.js';
 import {
   type BitcoinOutputScript,
   buildSweepTransaction,
   estimateSweepTransaction,
   validateBitcoinDestinationAddress
-} from './emptyVault';
-import { ChainSpecification } from '../../publicClients';
-import type { BitcoinChainApi, BitcoinUtxo } from './api';
-import type { EmptyVaultResult, TransactionHex } from '../../types';
+} from './emptyVault.js';
+import { ChainSpecification } from '../../publicClients.js';
+import type { BitcoinChainApi, BitcoinUtxo } from './api.js';
+import type { EmptyVaultResult, TransactionHex } from '../../types.js';
 
 /**
  * Bitcoin account client implementing AccountClientInterface

@@ -16,14 +16,14 @@ import {
   IncorrectPasswordError,
   KeyDerivationError,
   VaultCorruptedError
-} from './errors';
+} from './errors.js';
 import {
   Mnemonic,
   Password,
   Seed,
   type AddressIndex,
   type Brand
-} from './types';
+} from './types.js';
 
 // P11TODO move all cryptography operations into WASM
 // P11TODO destroy all sensitive data as thoroughly as possible

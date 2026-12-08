@@ -1,7 +1,10 @@
 import { AssetType, ChainId } from 'caip';
 import { Chain } from 'viem';
-import assets from './assets.json';
-import { InvalidAssetDecimalsError, InvalidAssetMetadataError } from './errors';
+import assets from './assets.json' with { type: 'json' };
+import {
+  InvalidAssetDecimalsError,
+  InvalidAssetMetadataError
+} from './errors.js';
 import {
   Asset,
   AssetEntity,
@@ -11,7 +14,7 @@ import {
   Decimals,
   IconUrl,
   Symbol
-} from './types';
+} from './types.js';
 
 /**
  * Parses a CAIP-19 asset type string into an AssetType instance

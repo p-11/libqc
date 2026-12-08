@@ -1,5 +1,5 @@
 import { ChainId } from 'caip';
-import type { AssetId } from './types';
+import type { AssetId } from './types.js';
 
 /**
  * Error thrown when an asset entity is not found

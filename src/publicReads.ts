@@ -10,7 +10,7 @@ import {
   TokenDetails,
   TokenMetadata,
   TotalSupplyBigInt
-} from './types';
+} from './types.js';
 
 /**
  * Get the native currency balance for an account.

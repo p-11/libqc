@@ -8,16 +8,16 @@
  * the segment directly.
  */
 import type { AccountId } from 'caip';
-import type { VaultEncryptionKeyWithMetadata } from './cryptography';
-import { WithdrawalRecordNotFoundError } from './errors';
-import { getStateSegment, setStateSegment } from './state';
-import { AsyncMutex, type LibQCStorage } from './storage';
+import type { VaultEncryptionKeyWithMetadata } from './cryptography.js';
+import { WithdrawalRecordNotFoundError } from './errors.js';
+import { getStateSegment, setStateSegment } from './state.js';
+import { AsyncMutex, type LibQCStorage } from './storage/index.js';
 import type {
   Address,
   WithdrawalLifecycleStatus,
   WithdrawalRecord,
   WithdrawalTxIdentifier
-} from './types';
+} from './types.js';
 
 /**
  * Ms-epoch clock used to stamp lifecycle transitions. Wrapped so tests can

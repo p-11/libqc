@@ -30,10 +30,23 @@ if (jsFiles.length === 0) {
   fail('no non-empty JS files found in dist/');
 }
 
+if (errors.length === 0) {
+  try {
+    const { ChainId, LibQC, toChain } = await import('../dist/index.js');
+    if (
+      ![ChainId, LibQC, toChain].every(value => typeof value === 'function')
+    ) {
+      fail('dist/index.js is missing the documented recovery SDK exports');
+    }
+  } catch (error) {
+    fail(`Node ESM import of dist/index.js failed: ${error.message}`);
+  }
+}
+
 function report() {
   if (errors.length === 0) {
     console.log(
-      `validate:prod passed (index.js, index.d.ts, ${jsFiles.length} JS file(s))`
+      `validate:prod passed (index.js, index.d.ts, ${jsFiles.length} JS file(s), Node ESM import)`
     );
   } else {
     for (const e of errors) console.error(`ERROR: ${e}`);

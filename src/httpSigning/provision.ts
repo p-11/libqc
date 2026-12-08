@@ -1,13 +1,13 @@
 import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';
-import type { LibQCStorage } from '../storage';
-import type { VaultEncryptionKeyWithMetadata } from '../cryptography';
+import type { LibQCStorage } from '../storage/index.js';
+import type { VaultEncryptionKeyWithMetadata } from '../cryptography.js';
 import {
   setStateSegment,
   type PersistedHttpSigningCredentials
-} from '../state';
-import { registerPublicKey } from './registerPublicKey';
-import type { SignedHttpConfig } from './config';
-import { normalizeRegisterUrl } from './config';
+} from '../state.js';
+import { registerPublicKey } from './registerPublicKey.js';
+import type { SignedHttpConfig } from './config.js';
+import { normalizeRegisterUrl } from './config.js';
 
 /**
  * Generates ML-DSA-65 keys, registers the public key, and persists the secret

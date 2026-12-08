@@ -1,11 +1,11 @@
 import { AccountId } from 'caip';
 import type { PublicClient } from 'viem';
-import type { BundlerConfig } from '../../bundler';
-import type { EvmAddress } from '../../types';
+import type { BundlerConfig } from '../../bundler.js';
+import type { EvmAddress } from '../../types.js';
 import type {
   AuthorizedKernelAccount,
   ReadOnlyKernelAccount
-} from '../../zeroDev/accounts';
+} from '../../zeroDev/accounts.js';
 
 /**
  * Interface for an authorized account that can sign transactions

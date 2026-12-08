@@ -1,4 +1,4 @@
-export { AsyncMutex } from './lock';
+export { AsyncMutex } from './lock.js';
 
 /**
  * Storage interface for persisting LibQC wallet state

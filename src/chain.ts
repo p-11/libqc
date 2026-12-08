@@ -1,5 +1,5 @@
 import { ChainId } from 'caip';
-import { BitcoinAddress } from './types';
+import { BitcoinAddress } from './types.js';
 
 /** Bitcoin mainnet CAIP-2 reference (genesis block hash) */
 export const BITCOIN_MAINNET_REF = '000000000019d6689c085ae165831e93';

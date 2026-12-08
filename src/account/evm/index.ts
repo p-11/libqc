@@ -1,4 +1,4 @@
-export { EvmAccountClient, default } from './evm';
+export { EvmAccountClient, default } from './evm.js';
 export {
   type AccountConfig,
   ValidatorType,
@@ -7,11 +7,11 @@ export {
   detectValidatorType,
   getDefaultValidatorConfigForVersion,
   createValidatorConfig
-} from './config';
-export { getAuthorizedAccount } from './authorized';
-export { getReadOnlyAccount } from './readOnly';
+} from './config.js';
+export { getAuthorizedAccount } from './authorized.js';
+export { getReadOnlyAccount } from './readOnly.js';
 export type {
   AuthorizedAccount,
   ReadOnlyAccount,
   SetValidatorConfig
-} from './types';
+} from './types.js';

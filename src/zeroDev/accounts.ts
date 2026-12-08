@@ -11,15 +11,15 @@ import { KERNEL_V3_3, getEntryPoint } from '@zerodev/sdk/constants';
 import type { KernelValidator } from '@zerodev/sdk/types';
 import { type PublicClient } from 'viem';
 import { toAccount } from 'viem/accounts';
-import { createPrivateKeyAccount } from '../account/evm/utils';
-import { ValidatorType } from '../account/evm/config';
-import { AddressVersion } from '../config';
+import { createPrivateKeyAccount } from '../account/evm/utils.js';
+import { ValidatorType } from '../account/evm/config.js';
+import { AddressVersion } from '../config.js';
 import type {
   Secp256k1PrivateKeyBytes,
   Secp256k1Signer
-} from '../cryptography';
-import { deriveSecp256k1PrivateKey } from '../cryptography';
-import type { AddressIndex, Brand, EvmAddress, Seed } from '../types';
+} from '../cryptography.js';
+import { deriveSecp256k1PrivateKey } from '../cryptography.js';
+import type { AddressIndex, Brand, EvmAddress, Seed } from '../types.js';
 
 /**
  * Default kernel version for account creation

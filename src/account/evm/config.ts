@@ -1,9 +1,9 @@
 import { AccountId } from 'caip';
 import { PublicClient } from 'viem';
-import type { EvmAddress } from '../../types';
-import { AddressVersion, SECP256K1_VALIDATOR_ADDRESS } from '../../config';
-import { ValidatorAddress } from '../../types';
-import { getValidatorConfig } from '../../zeroDev/accountConfig';
+import type { EvmAddress } from '../../types.js';
+import { AddressVersion, SECP256K1_VALIDATOR_ADDRESS } from '../../config.js';
+import { ValidatorAddress } from '../../types.js';
+import { getValidatorConfig } from '../../zeroDev/accountConfig.js';
 
 /**
  * Validator type

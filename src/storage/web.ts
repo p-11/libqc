@@ -1,4 +1,4 @@
-import { LibQCStorage } from './index';
+import { LibQCStorage } from './index.js';
 
 const LIBQC_STORAGE_PREFIX = 'vault_';
 

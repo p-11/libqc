@@ -16,11 +16,11 @@ export {
   type AuthorizedKernelAccount,
   type ReadOnlyKernelAccount,
   type GeneratedAddressDataV1
-} from './accounts';
+} from './accounts.js';
 
 export {
   getKernelGasCostEstimate,
   sendKernelUserOperation,
   type KernelUserOperationResult,
   type SendKernelUserOperationConfig
-} from './transfers';
+} from './transfers.js';

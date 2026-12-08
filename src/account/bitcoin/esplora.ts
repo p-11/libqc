@@ -17,16 +17,16 @@ import type {
   BitcoinMempoolTx,
   BitcoinTxStatus,
   BitcoinUtxo
-} from './api';
-import type { BitcoinTransactionActivity } from '../../activities';
-import { ActivityType } from '../../activities';
+} from './api.js';
+import type { BitcoinTransactionActivity } from '../../activities.js';
+import { ActivityType } from '../../activities.js';
 import {
   type BitcoinAddress,
   type BitcoinTransactionId,
   type BlockNumber,
   type TransactionHex,
   type TransactionValue
-} from '../../types';
+} from '../../types.js';
 
 /**
  * Esplora API prevout (spent output reference)
